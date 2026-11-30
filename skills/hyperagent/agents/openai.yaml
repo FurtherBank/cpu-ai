@@ -1,4 +1,7 @@
 interface:
   display_name: "Hyperagent"
-  short_description: "按任务风险组织多 Agent 协作并推动收敛"
-  default_prompt: "使用 $hyperagent 组织当前任务，先判断适用模式，再按职责边界推进、验证和关闭。"
+  short_description: "实测锚定状态与因果机制，未知领域先造探针建模校准，再按拓扑协作、独立证伪与收敛"
+  default_prompt: "使用 $hyperagent 推进当前任务：先结合现场实测锚定当前状态、目标状态与驱动变化的因果机制；规律或方法未明时先入探索态造探针、建竞争模型与先验尺校准，再选定拓扑推进，用外部确定性规则或零历史继承验证 Agent 证伪验收并诚实收敛。"
+
+policy:
+  allow_implicit_invocation: true
