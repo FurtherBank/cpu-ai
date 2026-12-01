@@ -1,7 +1,7 @@
 interface:
   display_name: "Hyperagent"
-  short_description: "实测锚定状态与因果机制，未知领域先造探针建模校准，再按拓扑协作、独立证伪与收敛"
-  default_prompt: "使用 $hyperagent 推进当前任务：先结合现场实测锚定当前状态、目标状态与驱动变化的因果机制；规律或方法未明时先入探索态造探针、建竞争模型与先验尺校准，再选定拓扑推进，用外部确定性规则或零历史继承验证 Agent 证伪验收并诚实收敛。"
+  short_description: "核实状态转移与变化机制，遇摩擦先造探针、重构抽象或校准判据，再按耦合度协作证伪收敛"
+  default_prompt: "使用 $hyperagent 推进当前任务：先结合现场核实当前状态、期待状态与驱动变化的因果机制；遇到机制黑盒、特例膨胀或缺乏客观判据时先入探索态造探针、重构底层抽象或校准评判基准，再按状态耦合度选拓扑推进，经真实环境与独立证伪验收后诚实收敛。"
 
 policy:
   allow_implicit_invocation: true
