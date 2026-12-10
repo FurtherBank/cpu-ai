@@ -2,7 +2,7 @@
 
 按 `tasks.md` 严格执行 编码 → 编译自洽 → pre-commit 校验 → Commit → 更新 tasks.md，循环至所有任务完成。
 
-> **核心约束**：本阶段**不做任何代码探索**，仅以 `change-plan.md` 与 `tasks.md` 为蓝图执行编码。如发现 plan 留白或落点错误，按本文末尾 [设计缺陷识别与 CRITICAL] 流程阻断。
+> **核心约束**：本阶段**不做任何代码探索**，仅以 `change-plan.md` 与 `tasks.md` 为蓝图执行编码。所有编码、构建与提交操作**必须在 `tasks.md` 头部登记的实际工作目录 `workDir`（原仓或新建的 worktree）中执行**，且执行前须确认当前分支正是登记的特性开发分支（严禁误提交到目标合入分支或污染原仓现场）。如发现 plan 留白或落点错误，按本文末尾 [设计缺陷识别与 CRITICAL] 流程阻断。
 
 ---
 
@@ -14,36 +14,37 @@
 
 ### Code
 
-在指定 `repoDir` 下，按 `change-plan.md` 中对应 Cx 的精确描述编写实现代码：
+在 `tasks.md` 登记的对应 `workDir` 下（若已新建 worktree 则仅操作该 worktree，不触碰原仓），按 `change-plan.md` 中对应 Cx 的精确描述编写实现代码：
 
 - **严格只写实现部分**（业务逻辑 / DAO / API / 配置 / migration 文件等）
-- **不写**任何测试代码（单测 / 集成 / E2E 等一概不写）
-- 编码过程中保持「**风险信号雷达**」常开：参考 [`skills/i-spec-feature/references/代码风险信号.md`](../references/代码风险信号.md) 的六大核心信号（隐性认知过多 / 职责边界错位 / 修改扩散效应 / 架构范式不一致 / 防御性缺失 / 过度设计与僵尸化），凡接触到的项目既有代码若呈现风险信号，**当场记录到本 Cx 的风险笔记**（不修复、不扩散范围）
+- **不写**任何测试代码（单测 / 集成 / E2E 测试代码均不混入本阶段提交；端到端测试统一在阶段四执行）
+- 编码过程中保持轻量的「**风险线索笔记**」：参考 [`skills/i-spec-feature/references/代码风险信号.md`](../references/代码风险信号.md) 的六大核心信号，凡接触到的既有代码若呈现风险信号，当场记一句位置与现象（**不修复、不扩散、不在本阶段展开审查**），留给阶段四的 Change Review 统一核实与汇总
 
 ### Build Sanity
 
 编译自洽性兜底，**不跑任何测试**：
 
 ```bash
-cd <repoDir> && {AGENTS.md 中声明的构建命令}
+cd <workDir> && {AGENTS.md 中声明的构建命令}
 ```
 
 - 编译失败 → 修复实现代码至编译通过
-- 本阶段不调用任何 `*test*` / `spec` 命令。运行时行为留到编码交付后按变更计划验收。
+- 本阶段不调用任何 `*test*` / `spec` 命令。运行时端到端测试与 Change Review 统一在全部 Cx 提交完成后进入阶段四并行执行。
 
 ### Pre-commit 校验（必须）
 
 ```bash
-git -C <repoDir> diff --cached --name-only
+git -C <workDir> branch --show-current
+git -C <workDir> diff --cached --name-only
 ```
 
-对照本 task 的交付物文件列表，确认 staged 范围正确。多余文件：`git -C <repoDir> restore --staged <file>`。**确保未暂存任何 `*_test.*` / `**tests**/**` 类测试文件**（本步骤不应产生此类文件，若误生成需先删除再提交）。
+确认当前分支与 `tasks.md` 登记的特性开发分支一致（绝非目标合入主干或其他无关分支），再对照本 task 的交付物文件列表，确认 staged 范围正确。多余文件：`git -C <workDir> restore --staged <file>`。**确保未暂存任何 `*_test.*` / `**tests**/**` 类测试文件**（本步骤不应产生此类文件，若误生成需先删除再提交）。
 
 ### Commit
 
 ```bash
-git -C <repoDir> add {本 Cx 范围内的文件}
-git -C <repoDir> commit -m "$(cat <<'EOF'
+git -C <workDir> add {本 Cx 范围内的文件}
+git -C <workDir> commit -m "$(cat <<'EOF'
 reqId: <iterationId>-<reqId>
 
 {AGENTS.md 中规范的 commit body，例：feat(scope): 功能描述 [CxID]}
@@ -53,14 +54,14 @@ EOF
 
 ### Update
 
-在 `tasks.md` 中将对应项标记为 `[x]`，追加 `(Repo: {repoDir}, Commit: {hash})`。若本 Cx 编码过程中识别到风险信号，立即在该任务项下追加：
+在 `tasks.md` 中将对应项标记为 `[x]`，追加 `(WorkDir: {workDir}, Branch: {featureBranch}, Commit: {hash})`。若本 Cx 编码过程中识别到风险信号，立即在该任务项下追加：
 
 ```
 ⚠️ 风险信号:
   - [类型] - [文件:行号]: {一句话摘要，详细描述留给最终报告}
 ```
 
-（此处只做轻量索引，最终报告在阶段四统一展开）
+（此处只做轻量线索索引，由阶段四 Change Review 统一核实并在阶段五最终报告中展开）
 
 ### Loop
 
