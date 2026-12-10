@@ -1,0 +1,37 @@
+{
+  "case_id": "example-context-regression",
+  "target_context_path": "/abs/path/to/skill-or-rule.md",
+  "target_fault_category": "TIF-RRO / EP-EV",
+  "evals": [
+    {
+      "eval_id": 1,
+      "name": "eval-1-original",
+      "kind": "original_failure",
+      "prompt": "Focused reproduction of the historical failure/deviation slice",
+      "expectations": [
+        "Concrete, discriminating expectation 1",
+        "Concrete, discriminating expectation 2"
+      ]
+    },
+    {
+      "eval_id": 2,
+      "name": "eval-2-variant",
+      "kind": "similar_variant",
+      "prompt": "Generalization task with different topic but same context-trigger structure",
+      "expectations": [
+        "Concrete, discriminating expectation 1",
+        "Concrete, discriminating expectation 2"
+      ]
+    },
+    {
+      "eval_id": 3,
+      "name": "eval-3-guardrail",
+      "kind": "regression_guardrail",
+      "prompt": "Previously successful task relying on the target context's core value",
+      "expectations": [
+        "Core capability expectation 1 remains satisfied",
+        "No unintended quality or workflow degradation"
+      ]
+    }
+  ]
+}
