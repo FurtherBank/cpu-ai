@@ -49,9 +49,9 @@ Before recommending any context edit, explicitly test all four `NON_CTX_*` exclu
 
 ---
 
-## Output Schema (`recommender.json` + `review-report.md`)
+## Output Schema (`recommender.json` + `forensics-report.md`)
 
-1. Write structured JSON to `01-review/recommender.json`:
+1. Write structured JSON to `<track_a_dir>/recommender.json` (default: `<run_dir>/track-a-forensics/recommender.json`):
 
 ```json
 {
@@ -102,4 +102,4 @@ Before recommending any context edit, explicitly test all four `NON_CTX_*` exclu
 }
 ```
 
-2. Write the human-readable report to `01-review/review-report.md` following [../templates/diagnosis-report.md](../templates/diagnosis-report.md).
+2. Write the Track A human-readable forensics report to `<track_a_dir>/forensics-report.md` (following Track A sections in [../templates/diagnosis-report.md](../templates/diagnosis-report.md)).
