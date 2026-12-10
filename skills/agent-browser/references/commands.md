@@ -61,7 +61,7 @@ agent-browser --session "<本次会话名>" --profile "<Profile 名称>" --heade
 
 ## 操作完成后
 
-用户正在登录或协助操作时，绝不关闭窗口。只有确认目标状态、整理完可复查材料后，才关闭本次运行拥有的窗口：
+**测试或操作完成后（无论通过、失败还是提前中止），在确认结果并取完所需证据后，必须立刻关闭本次 `--session` 对应的浏览器实例，不得遗留窗口**（仅当用户明确要求保留，或用户正在登录/协助操作时暂不关闭）。只关闭本次运行拥有的窗口，禁止 `close --all`：
 
 ```bash
 agent-browser --session "<本次会话名>" --profile "<Profile 名称>" --headed --args "--disable-features=KeychainKeyProviderUserDataDirProtection" close
