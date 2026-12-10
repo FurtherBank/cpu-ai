@@ -42,6 +42,10 @@ tmp/
 temp/
 *.tmp
 
+# Python
+__pycache__/
+*.py[cod]
+
 # `npx skills add` installs under .agents/; canonical skills live in skills/
 .agents/
 
