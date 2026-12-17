@@ -224,4 +224,3 @@
 
 - [ ] `change-plan.md` 已写入 `{workspaceRoot}/.iteration/recordings-plan/[<reqId>] <needName>/change-plan.md`
 - [ ] 第五步自检 Checklist 全部通过
-- [ ] 最终响应末尾输出 `[stage-yield] stage=PLANNING artifact=<路径>`

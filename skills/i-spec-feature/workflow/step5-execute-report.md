@@ -82,4 +82,3 @@
 - [ ] `tasks.md` 全 `[x]`，阶段四双轨验收无未解决阻断项
 - [ ] 收尾报告已写入约定路径，符合上述强约束
 - [ ] Spec 目录状态已更新（或确认无 emoji 前缀而跳过）
-- [ ] 最终响应末尾输出 `[stage-yield] stage=EXECUTION artifact=<路径>`

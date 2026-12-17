@@ -41,7 +41,7 @@ skillKind: stage-bound
 - 规范文档（`design.md`）/ 需求工单 + 工作区仓库范围 + 目标仓 `AGENTS.md`
   **目标**：一次性吃透规范、检索系统现状、决策落点，直接产出最终的 `change-plan.md`，无中间产物。
   **执行指引**：执行到本步骤时，**必须**阅读 [workflow/step1-plan.md](workflow/step1-plan.md) 作为指导。
-  **预期产出**：`change-plan.md` 已写入约定路径，且通过自检 Checklist。完成后立即结束当前 agent 调用，并在最终响应末尾输出 `[stage-yield] stage=PLANNING artifact=<路径>`。
+  **预期产出**：`change-plan.md` 已写入约定路径，且通过自检 Checklist。完成后立即结束当前 agent 调用。
 
 ---
 
@@ -87,7 +87,7 @@ skillKind: stage-bound
 **输入**：执行完成后的 `tasks.md`、阶段四端到端测试结论与 Change Review 结论（含代码风险信号）
 **目标**：生成结构化的执行与验收报告，全流程结束。
 **执行指引**：执行到本步骤时，**必须**阅读 [workflow/step5-execute-report.md](workflow/step5-execute-report.md) 作为指导。
-**预期产出**：`{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 写入完成。完成后立即结束当前 agent 调用，并在最终响应末尾输出 `[stage-yield] stage=EXECUTION artifact=<路径>`。
+**预期产出**：`{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 写入完成。完成后立即结束当前 agent 调用。
 
 ---
 
