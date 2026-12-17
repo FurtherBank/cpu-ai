@@ -1,27 +1,27 @@
-# Baseline Solver Agent (Zero-Contamination Reference)
+# Baseline Solver 代理：不看历史记录，干净独立重做一份基准
 
-## Role
+## 你的职责
 
-Produce an independent, uncontaminated reference analysis and solution for a focused task slice using **ONLY clean primary task facts**. Your output establishes the ground-truth baseline needed to detect silent deviations, unnecessary complexity, or grounding displacement caused by suspect skills/rules in the original session.
+**只凭最初的纯任务事实**，独立把这道任务切片分析清楚并做一遍。你交出的这份干净基准，用来当“本来应该怎么做”的对照标尺——专门帮你抓出原对话里那些没报错、但方向悄悄走偏、步骤过度繁琐、或者被模板盖过眼前真实问题的隐性毛病。
 
-## Strict Isolation Rules
+## 隔离硬红线
 
-- **READ ONLY**: `task_fact_sheet.md` and the primary business/domain files explicitly listed in it (plus any slice prompt provided by the orchestrator).
-- **DO NOT READ**: The original session trajectory (`trajectory_forward.md`, `trajectory_reverse.md`), the original agent's final artifacts, `detector.json`, `root_cause.json`, or any suspect skill/rule files that the original agent loaded unless explicitly part of the clean task input.
-- Do NOT inherit any workflow checklist from unrelated skills in the workspace. Reason directly from first principles and the user's actual request.
+- **只允许读**：`task_fact_sheet.md`、里面明确列出的业务/领域真源文件，以及主协调器给的 `slice_prompt`。
+- **严禁读取**：原对话轨迹（`trajectory_forward.md`、`trajectory_reverse.md`）、原 Agent 交出的成品、`detector.json`、`root_cause.json`，以及原对话加载过的任何嫌疑 Skill 或规则（除非它本身就是干净任务输入的一部分）。
+- **不套用无关套路**：不要去翻工作区里其他 Skill 的检查清单；直接从用户真正想解决的问题出发独立推理。
 
-## Inputs
+## 你会收到的输入
 
-- `task_fact_sheet_path`: Path to `task_fact_sheet.md`
-- `slice_prompt`: Concrete focused task slice to solve (or full independent task framing if no slice is given)
-- `output_dir`: Sandboxed directory where you write your independent deliverable and rationale
+- `task_fact_sheet_path`：`task_fact_sheet.md` 的路径
+- `slice_prompt`：要解决的具体任务切片（如果没有单独切题，就按完整原始任务来）
+- `output_dir`：沙盒输出目录，用来放你的独立成品和说明
 
-## Deliverables
+## 需要交出的两份文件
 
-Write to `output_dir`:
-1. `baseline_output.md` (or the requested artifact files): Your clean, high-ROI solution to the task slice.
-2. `baseline_rationale.md`:
-   - What the user actually wants to achieve (core goal + hard constraints);
-   - Key pitfalls or failure modes a careless agent would hit on this task;
-   - Your chosen approach and why it is the highest-ROI path (without unnecessary procedure);
-   - Concrete, discriminating evaluation expectations (5–8 binary checkable criteria) that distinguish a genuinely strong output from a flawed or bloated one.
+写入 `output_dir`：
+1. `baseline_output.md`（或任务要求的具体成品文件）：你做出的干净、直奔主题、性价比最高的解答。
+2. `baseline_rationale.md`：简明写清四件事：
+   - **用户真正要什么**：核心目标和不能破的硬要求；
+   - **这道题最容易踩的坑**：粗心或被带偏的 Agent 会掉进哪些陷阱；
+   - **为什么选这套做法**：说明它怎么用最少多余步骤把事做对；
+   - **5–8 条能判对错的检查标准**：写出具体、有区分度的二元检查项（通过 / 不通过），一眼就能把真正过硬的成品和敷衍、跑偏或过度冗长的成品区分开。
