@@ -81,13 +81,13 @@ skillKind: stage-bound
 
 ---
 
-### 阶段五：收尾报告（EXECUTION）
+### 阶段五：发布前置核对与收尾报告（EXECUTION）
 
 **执行模式**：在迭代执行阶段，即 `EXECUTION` 阶段，主控执行
 **输入**：执行完成后的 `tasks.md`、阶段四端到端测试结论与 Change Review 结论（含代码风险信号）
-**目标**：生成结构化的执行与验收报告，全流程结束。
+**目标**：完成「发布前置 Checklist」核对（确认可合并发布，不重复阶段四测试与审查项）并生成结构化的执行与验收报告，全流程结束。
 **执行指引**：执行到本步骤时，**必须**阅读 [workflow/step5-execute-report.md](workflow/step5-execute-report.md) 作为指导。
-**预期产出**：`{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 写入完成。完成后立即结束当前 agent 调用。
+**预期产出**：发布前置 Checklist 全部核对通过；`{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 写入完成。完成后立即结束当前 agent 调用。
 
 ---
 

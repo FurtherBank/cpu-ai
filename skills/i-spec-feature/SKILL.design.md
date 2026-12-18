@@ -61,7 +61,7 @@
 - E2. `tasks.md` 中所有 Cx 条目均勾选完成，每条附「工作目录 + 特性分支 + commit hash」；验收修复（若有）以独立 commit 记录在「验收修复提交」小节
 - E3. 每条 commit message 第一行为 `reqId: <iterationId>-<reqId>`
 - E4. 阶段四**端到端测试**与 **Change Review** 已由主控并行派发独立 Subagent 在 `workDir` 内执行完成，且无未解决的 E2E `BLOCKER` 或 Change Review `P0` 阻断项（客观环境不可得项须诚实标注）
-- E5. 收尾报告 `{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 已写入，包含四节：①分支与提交清单；②端到端测试结论；③Change Review 结论；④代码风险信号
+- E5. 发布前置 Checklist 已全部核对通过（与阶段四验收不重复），收尾报告 `{workspaceRoot}/.iteration/recordings-execute/[<reqId>] <summary>.md` 已写入，包含五节：①分支与提交清单；②端到端测试结论；③Change Review 结论；④代码风险信号；⑤发布前置核对清单
 - E6. 阶段三实现提交**未**混入 `*_test.*` / `**tests**/**` 类测试文件，阶段四结束后工作区无残留临时验证脚本
 - E7. 未发生 CRITICAL 阻断（若有则状态为「已 yield 等待人工介入」）
 
@@ -84,7 +84,7 @@
 | 阶段二：执行前场准备（EXECUTION）                    | `workflow/step2-execute-init.md`                                                           |
 | 阶段三：编码与提交循环（EXECUTION）                  | `workflow/step3-execute-loop.md`                                                           |
 | 阶段四：并行验收——端到端测试 ∥ Change Review（EXECUTION） | `workflow/step4-verify-and-review.md`（轨道 A `step4a-e2e-test.md` ∥ 轨道 B `step4b-change-review.md`） |
-| 阶段五：收尾报告（EXECUTION）                        | `workflow/step5-execute-report.md`                                                         |
+| 阶段五：发布前置核对与收尾报告（EXECUTION）          | `workflow/step5-execute-report.md`                                                         |
 
 ### 方法论依据
 
