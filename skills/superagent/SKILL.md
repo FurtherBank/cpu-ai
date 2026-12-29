@@ -2,7 +2,7 @@
 name: superagent
 description: >-
   WHAT：以主人公为默认总负责，按任务特征选择执行拓扑并按需叠加战略引领者、监督者、具体做事 Agent 与独立验证 Agent；内置共享骨架锁定、双模态收敛账本、感知基准校准门与负反馈防自嗨闭环。
-  WHEN：仅当用户显式点名调用 $superagent，或明确要求在工作区建立 .superagent/ 目录并维护 sha256 产物指纹与 runs/ 全量防篡改存证账本时使用；日常复杂任务、陌生/前沿领域建模探索、多 Agent 协作与感知校准默认优先使用 hyperagent。
+  WHEN：仅当用户显式点名调用 $superagent，或明确要求在工作区建立 .superagent/ 目录并维护 sha256 产物指纹与 runs/ 全量防篡改存证账本时使用。
 ---
 
 # SuperAgent 协作与感知校准工作流
